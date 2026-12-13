@@ -50,8 +50,11 @@ header{
 .wrap{max-width:1250px}
 .intro h2{font-size:16px;line-height:1.8}.intro p{font-size:11px;color:#e0d2bc}
 .version{
- font-family:'Minecraft',monospace;font-size:9px;color:#e8f4d5;
- background:#405c2e;border:3px solid #1c2a16;border-radius:0;padding:7px 9px;
+ font-family:'Minecraft',monospace;font-size:13px;line-height:1.7;color:#fff4d8;
+ -webkit-text-stroke:1px #080604;
+ paint-order:stroke fill;
+ text-shadow:2px 2px 0 #080604,-1px -1px 0 #080604,1px -1px 0 #080604,-1px 1px 0 #080604,1px 1px 0 #080604;
+ background:#405c2e;border:3px solid #1c2a16;border-radius:0;padding:9px 12px;
  box-shadow:3px 3px 0 #0008
 }
 .panel,.modal{
@@ -186,9 +189,9 @@ async function loadBlockRegistry(){
   if(!Array.isArray(data)||!data.length)throw new Error("Invalid block list");
   ALL_BLOCKS=data.map(b=>{const id=b.name.startsWith("minecraft:")?b.name:"minecraft:"+b.name;return{id,name:(b.displayName||b.name.replace(/^minecraft:/,"").replaceAll("_"," ").replace(/\\b\\w/g,c=>c.toUpperCase()))}}).sort((a,b)=>a.name.localeCompare(b.name));
   render();
-  $("status").textContent="Loaded "+ALL_BLOCKS.length+" Minecraft Java blocks.";
+  // Registry loaded successfully; the page has no separate status panel.
  }catch(error){
-  $("status").textContent="Using built-in block list ("+ALL_BLOCKS.length+" blocks).";
+  // Keep the built-in block list available if the registry request fails.
  }
 }
 let layers=[
@@ -243,14 +246,22 @@ const presets={
  water:{layers:[["minecraft:bedrock",1],["minecraft:gravel",5],["minecraft:sand",3],["minecraft:water",90]]}
 };
 $("presets").addEventListener("click",e=>{const key=e.target.dataset.preset;if(!key)return;layers=presets[key].layers.map(([block,height])=>({block,height}));render()});
-function copyPreset(target){
- navigator.clipboard.writeText(code()).then(()=>target.textContent="Copied! Paste it into Minecraft.").catch(()=>target.textContent="Clipboard access was blocked. Please try again.");
+async function copyPreset(target){
+ const textToCopy=code();
+ try{
+  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(textToCopy);}
+  else{
+   const box=document.createElement("textarea");box.value=textToCopy;box.style.position="fixed";box.style.opacity="0";document.body.append(box);box.select();
+   const copied=document.execCommand("copy");box.remove();if(!copied)throw new Error("Copy failed");
+  }
+  target.textContent="Copied! Paste it into Minecraft.";
+ }catch(error){target.textContent="Couldn't copy automatically. Try selecting the preset text manually."}
 }
 $("showInstructions").onclick=()=>{$("main").hidden=true;$("instructionsScreen").hidden=false;window.scrollTo(0,0)};
 $("backToBuilder").onclick=$("backToBuilderBottom").onclick=()=>{$("instructionsScreen").hidden=true;$("main").hidden=false;window.scrollTo(0,0)};
 $("copyInstructionsCode").onclick=()=>copyPreset($("instructionsStatus"));
 function download(name,content,type){const a=document.createElement("a");const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-$("downloadTxt").onclick=()=>download("superflat-preset.txt",code(),"text/plain");
+// The old download button was removed from the page, so no download handler is needed.
 try{const saved=JSON.parse(localStorage.getItem("superflat-studio-v1"));if(saved?.layers){layers=saved.layers}}catch(e){}
 render();
 loadBlockRegistry();
