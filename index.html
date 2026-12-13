@@ -135,9 +135,6 @@ button:disabled{opacity:.5;filter:grayscale(1)}
    <section class="panel">
     <div class="panelhead"><h3>🌍 World settings</h3></div>
     <div class="panelbody">
-     <div class="field"><label for="biome">Biome</label><select id="biome">
-      <option value="minecraft:plains">Plains</option><option value="minecraft:forest">Forest</option><option value="minecraft:desert">Desert</option><option value="minecraft:snowy_plains">Snowy Plains</option><option value="minecraft:badlands">Badlands</option><option value="minecraft:ocean">Ocean</option><option value="minecraft:deep_ocean">Deep Ocean</option><option value="minecraft:swamp">Swamp</option><option value="minecraft:jungle">Jungle</option><option value="minecraft:savanna">Savanna</option><option value="minecraft:taiga">Taiga</option><option value="minecraft:cherry_grove">Cherry Grove</option><option value="minecraft:mushroom_fields">Mushroom Fields</option><option value="minecraft:the_void">The Void</option><option value="minecraft:nether_wastes">Nether Wastes</option><option value="minecraft:the_end">The End</option>
-     </select></div>
      <div class="previewbox">
       <div class="previewmeta"><span>Layer preview · bottom to top</span><b id="totalHeight">37 blocks</b></div>
       <div class="stack" id="stack"></div>
@@ -146,25 +143,35 @@ button:disabled{opacity:.5;filter:grayscale(1)}
     </div>
    </section>
    <section class="panel section">
-    <div class="panelhead"><h3>📋 Generated preset code</h3><span class="small muted">Java</span></div>
+    <div class="panelhead"><h3>📖 Using your preset</h3></div>
     <div class="panelbody">
-     <div class="codebox" id="presetCode" aria-live="polite"></div>
-     <div class="code-actions"><button class="primary" id="copyCode">Copy preset code</button><button id="importCode">Import code</button></div>
-     <div class="status" id="status"></div>
-     <div class="section">
-      <h4>Other exports</h4>
-      <div class="code-actions"><button id="downloadJson">Download server JSON</button><button id="downloadTxt">Download preset .txt</button></div>
-      <p class="small muted">Server JSON is for <code>generator-settings</code> in Java server configuration; the preset code above is for the in-game Presets screen.</p>
-     </div>
+     <p class="muted">Learn how to copy your custom layers into Minecraft Java Edition.</p>
+     <button class="primary" id="showInstructions">How to use your preset →</button>
     </div>
    </section>
   </aside>
  </div>
  <div class="footer">Superflat Studio · A fan-made Minecraft preset tool. Not affiliated with Mojang or Microsoft.</div>
 </main>
-<div class="modalback" id="modal">
- <div class="modal"><h3>Import a Java superflat preset</h3><p class="small muted">Paste a preset such as <code>minecraft:bedrock,2*minecraft:dirt,minecraft:grass_block;minecraft:plains</code>.</p><textarea id="importText" placeholder="block layers;biome"></textarea><div class="modalfoot"><button id="cancelImport">Cancel</button><button class="primary" id="confirmImport">Import preset</button></div></div>
-</div>
+<section class="wrap" id="instructionsScreen" hidden>
+ <div class="panel">
+  <div class="panelhead"><h3>📖 How to use your custom superflat world</h3><button id="backToBuilder">← Back to builder</button></div>
+  <div class="panelbody">
+   <h4>1. Copy your preset</h4>
+   <p class="muted">Click the button below to copy the layer setup you created.</p>
+   <button class="primary" id="copyInstructionsCode">Copy preset code</button>
+   <div class="status" id="instructionsStatus"></div>
+   <h4 class="section">2. Open Minecraft Java Edition</h4>
+   <p class="muted">Choose <b>Singleplayer → Create New World</b>. Open the <b>World</b> tab and set World Type to <b>Superflat</b>.</p>
+   <h4 class="section">3. Open the preset editor</h4>
+   <p class="muted">Click <b>Customize</b> (or the Superflat preset button, depending on your Minecraft version) to open the preset editor.</p>
+   <h4 class="section">4. Paste your preset</h4>
+   <p class="muted">Paste the copied text into the preset code field, confirm it, click <b>Done</b>, and create your world.</p>
+   <div class="notice">The biome selector has been removed. Presets use Plains as the default biome.</div>
+   <div class="toolbar"><button id="backToBuilderBottom">← Back to builder</button></div>
+  </div>
+ </div>
+</section>
 <script>
 const BLOCKS=[
  ["minecraft:bedrock","Bedrock","#55585d"],["minecraft:stone","Stone","#888888"],["minecraft:deepslate","Deepslate","#50545b"],["minecraft:cobbled_deepslate","Cobbled Deepslate","#4b4b50"],["minecraft:dirt","Dirt","#8b603e"],["minecraft:coarse_dirt","Coarse Dirt","#79583d"],["minecraft:rooted_dirt","Rooted Dirt","#916b48"],["minecraft:grass_block","Grass Block","#65a34e"],["minecraft:podzol","Podzol","#76513b"],["minecraft:mycelium","Mycelium","#887080"],["minecraft:sand","Sand","#e4d28b"],["minecraft:red_sand","Red Sand","#c56b35"],["minecraft:gravel","Gravel","#88847c"],["minecraft:clay","Clay","#9aa9b2"],["minecraft:water","Water","#397bc4"],["minecraft:lava","Lava","#ef6b21"],["minecraft:air","Air","#c6e9f4"],["minecraft:glass","Glass","#b5e5e9"],["minecraft:obsidian","Obsidian","#29213f"],["minecraft:crying_obsidian","Crying Obsidian","#57345f"],["minecraft:netherrack","Netherrack","#87423c"],["minecraft:end_stone","End Stone","#d7d69b"],["minecraft:oak_planks","Oak Planks","#b78a50"],["minecraft:oak_log","Oak Log","#785333"],["minecraft:oak_leaves","Oak Leaves","#477c39"],["minecraft:bricks","Bricks","#a85f51"],["minecraft:stone_bricks","Stone Bricks","#777777"],["minecraft:mossy_cobblestone","Mossy Cobblestone","#647d4b"],["minecraft:diamond_block","Diamond Block","#4fc7c0"],["minecraft:emerald_block","Emerald Block","#3fba69"],["minecraft:gold_block","Gold Block","#e9c63d"],["minecraft:iron_block","Iron Block","#c9c9c9"],["minecraft:coal_block","Coal Block","#303238"],["minecraft:redstone_block","Redstone Block","#b83b35"],["minecraft:netherite_block","Netherite Block","#51433f"],["minecraft:snow_block","Snow Block","#e9f3f7"],["minecraft:ice","Ice","#9fd7e8"],["minecraft:packed_ice","Packed Ice","#8dc8e4"],["minecraft:blue_ice","Blue Ice","#5c9ed0"],["minecraft:prismarine","Prismarine","#62a99b"],["minecraft:purpur_block","Purpur Block","#a77bb5"],["minecraft:terracotta","Terracotta","#985d49"],["minecraft:white_concrete","White Concrete","#d8d8d8"],["minecraft:black_concrete","Black Concrete","#17191e"],["minecraft:lime_concrete","Lime Concrete","#5eaa31"],["minecraft:purple_concrete","Purple Concrete","#641e9c"],["minecraft:magma_block","Magma Block","#8d3b21"],["minecraft:soul_sand","Soul Sand","#574237"],["minecraft:soul_soil","Soul Soil","#4e3b32"],["minecraft:bone_block","Bone Block","#ded7b9"]
@@ -192,7 +199,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function label(id){return BLOCKS.find(b=>b[0]===id)?.[1]||id.split(":").pop().replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase())}
 function color(id){return COLORS[id]||"#758391"}
-function code(){let parts=layers.map(l=>(l.height>1?l.height+"*":"")+l.block);return parts.join(",")+";"+$("biome").value}
+function code(){let parts=layers.map(l=>(l.height>1?l.height+"*":"")+l.block);return parts.join(",")+";minecraft:plains"}
 function render(){
  const host=$("layers");host.innerHTML="";
  layers.forEach((l,i)=>{
@@ -216,26 +223,26 @@ function render(){
  const total=layers.reduce((s,l)=>s+l.height,0);
  $("layerCount").textContent=layers.length+" layer"+(layers.length===1?"":"s");
  $("totalHeight").textContent=total+" blocks";
- $("presetCode").textContent=code();
+ 
  const stack=$("stack");stack.innerHTML="";
  const max=Math.max(1,total);
  layers.forEach(l=>{const d=document.createElement("div");d.className="stacklayer";d.style.height=(l.height/max*100)+"%";d.style.background=color(l.block);if(l.height/max>.09)d.innerHTML=`<span>${esc(label(l.block))} × ${l.height}</span>`;stack.append(d)});
- try{localStorage.setItem("superflat-studio-v1",JSON.stringify({layers,biome:$("biome").value}))}catch(e){}
+ try{localStorage.setItem("superflat-studio-v1",JSON.stringify({layers}))}catch(e){}
 }
 function add(block="minecraft:stone",height=1){layers.push({block,height});render()}
 $("addLayer").onclick=()=>add();
 $("reverseLayers").onclick=()=>{layers.reverse();render()};
 $("clearLayers").onclick=()=>{if(confirm("Remove every layer?")){layers=[];render()}};
-$("biome").addEventListener("change",render);
+ 
 const presets={
- classic:{layers:[["minecraft:bedrock",1],["minecraft:dirt",2],["minecraft:grass_block",1]],biome:"minecraft:plains"},
- deep:{layers:[["minecraft:bedrock",1],["minecraft:deepslate",40],["minecraft:stone",80],["minecraft:dirt",4],["minecraft:grass_block",1]],biome:"minecraft:plains"},
- diamond:{layers:[["minecraft:bedrock",1],["minecraft:stone",30],["minecraft:diamond_block",1],["minecraft:grass_block",1]],biome:"minecraft:plains"},
- glass:{layers:[["minecraft:bedrock",1],["minecraft:glass",20],["minecraft:glass",1]],biome:"minecraft:plains"},
- void:{layers:[["minecraft:air",1],["minecraft:stone",1],["minecraft:grass_block",1]],biome:"minecraft:the_void"},
- water:{layers:[["minecraft:bedrock",1],["minecraft:gravel",5],["minecraft:sand",3],["minecraft:water",90]],biome:"minecraft:ocean"}
+ classic:{layers:[["minecraft:bedrock",1],["minecraft:dirt",2],["minecraft:grass_block",1]]},
+ deep:{layers:[["minecraft:bedrock",1],["minecraft:deepslate",40],["minecraft:stone",80],["minecraft:dirt",4],["minecraft:grass_block",1]]},
+ diamond:{layers:[["minecraft:bedrock",1],["minecraft:stone",30],["minecraft:diamond_block",1],["minecraft:grass_block",1]]},
+ glass:{layers:[["minecraft:bedrock",1],["minecraft:glass",20],["minecraft:glass",1]]},
+ void:{layers:[["minecraft:air",1],["minecraft:stone",1],["minecraft:grass_block",1]]},
+ water:{layers:[["minecraft:bedrock",1],["minecraft:gravel",5],["minecraft:sand",3],["minecraft:water",90]]}
 };
-$("presets").addEventListener("click",e=>{const key=e.target.dataset.preset;if(!key)return;const p=presets[key];layers=p.layers.map(([block,height])=>({block,height}));$("biome").value=p.biome;render()});
+$("presets").addEventListener("click",e=>{const key=e.target.dataset.preset;if(!key)return;layers=presets[key].layers.map(([block,height])=>({block,height}));render()});
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(code());$("status").textContent="Copied preset code! Paste it into Minecraft's Superflat Presets screen."}catch(e){$("status").textContent="Clipboard access was blocked. Select the code above and copy it manually."}};
 $("importCode").onclick=()=>{$("modal").classList.add("open");$("importText").value=""};
 $("cancelImport").onclick=()=>$("modal").classList.remove("open");
@@ -249,7 +256,7 @@ $("confirmImport").onclick=()=>{
 function download(name,content,type){const a=document.createElement("a");const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 $("downloadTxt").onclick=()=>download("superflat-preset.txt",code(),"text/plain");
 $("downloadJson").onclick=()=>{const data={biome:$("biome").value,layers:layers.map(l=>({block:l.block,height:l.height})),features:false,lakes:false};download("superflat-generator-settings.json",JSON.stringify(data,null,2),"application/json")};
-try{const saved=JSON.parse(localStorage.getItem("superflat-studio-v1"));if(saved?.layers){layers=saved.layers;$("biome").value=saved.biome||"minecraft:plains"}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("superflat-studio-v1"));if(saved?.layers){layers=saved.layers}}catch(e){}
 render();
 loadBlockRegistry();
 </script>
