@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20262d">
+<title>Superflat Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#20262d;--panel:#2b333c;--panel2:#343e49;--line:#46525f;--text:#f1f5f9;--muted:#a9b4c0;--accent:#7dd3fc;--green:#86efac;--danger:#fda4af}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#1c2228,#252e38 55%,#1d252d);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#3a4652;color:var(--text);padding:9px 12px;border-radius:9px;transition:.15s}button:hover{background:#465564;border-color:#708090}button.primary{background:#147ca2;border-color:#2999c2}button.primary:hover{background:#1994bd}button.danger{color:#fecdd3}button:disabled{opacity:.4;cursor:not-allowed}
+header{padding:24px clamp(16px,4vw,48px);border-bottom:1px solid #39434e;background:#1b2229cc;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#2563eb);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #0284c755}.brand h1{font-size:22px;margin:0;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.wrap{max-width:1250px;margin:0 auto;padding:26px clamp(14px,3vw,34px) 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px;flex-wrap:wrap}.intro h2{margin:0;font-size:26px;letter-spacing:-.6px}.intro p{margin:5px 0 0;color:var(--muted)}.version{font-size:12px;color:#bae6fd;border:1px solid #25647b;padding:5px 9px;border-radius:99px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}.panel{background:#29323b;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 12px 30px #0002}.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panelhead h3{margin:0;font-size:16px}.panelbody{padding:17px}.muted{color:var(--muted)}.small{font-size:12px}.layers{display:flex;flex-direction:column;gap:8px}.layer{display:grid;grid-template-columns:36px minmax(0,1fr) 92px auto;gap:10px;align-items:center;padding:9px;background:#333e49;border:1px solid #4b5865;border-radius:11px}.swatch{width:34px;height:34px;border-radius:8px;border:1px solid #ffffff33;box-shadow:inset 0 1px 3px #fff2}.layer select,.layer input,.field input,.field select,.field textarea{width:100%;background:#202830;border:1px solid #536170;border-radius:8px;color:var(--text);padding:8px;min-width:0}.layer .blockname{display:flex;flex-direction:column;gap:2px;min-width:0}.layer .blockname strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer .blockname span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer-actions{display:flex;gap:4px}.iconbtn{padding:7px 8px;min-width:32px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:#c3ced8;font-weight:650}.field input,.field select{padding:10px}.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.previewbox{background:#202830;border:1px solid #43515e;border-radius:12px;padding:15px}.previewmeta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-bottom:12px}.stack{height:190px;display:flex;flex-direction:column-reverse;justify-content:flex-start;overflow:hidden;border:2px solid #65717d;border-radius:9px;background:repeating-linear-gradient(0deg,#26313b 0 15px,#2b3742 15px 16px);position:relative}.stacklayer{min-height:3px;border-top:1px solid #0005;display:flex;align-items:center;justify-content:center;color:#111;text-shadow:0 1px #fff6;font-size:11px;font-weight:800;overflow:hidden;white-space:nowrap}.stacklayer span{background:#ffffff8a;border-radius:4px;padding:1px 5px}.codebox{background:#151b21;border:1px solid #46525f;border-radius:10px;padding:12px;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c4f1ff;min-height:58px;user-select:all}.code-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.section{margin-top:18px}.section h4{margin:0 0 10px;font-size:13px}.notice{padding:10px 12px;border-radius:9px;background:#163343;border:1px solid #23617b;color:#c7edff;font-size:12px;margin-top:12px}.presets{display:flex;flex-wrap:wrap;gap:7px}.presets button{font-size:12px;padding:7px 9px}.status{min-height:18px;margin-top:8px;font-size:12px;color:var(--green)}.footer{margin-top:24px;text-align:center;color:#8794a1;font-size:12px}
+.modalback{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:10}.modalback.open{display:grid}.modal{width:min(620px,100%);background:#29323b;border:1px solid #596777;border-radius:15px;padding:18px;box-shadow:0 25px 70px #0009}.modal h3{margin:0 0 12px}.modal textarea{width:100%;min-height:120px;background:#182028;color:var(--text);border:1px solid #566473;border-radius:9px;padding:10px;font:12px/1.5 ui-monospace,monospace}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.layer{grid-template-columns:34px minmax(0,1fr) 72px auto}.intro h2{font-size:23px}}
+@media(max-width:480px){header{padding:17px}.wrap{padding-top:18px}.layer{grid-template-columns:30px minmax(0,1fr) 65px}.layer-actions{grid-column:2/4;justify-content:flex-end}.swatch{width:30px;height:30px}.rowfields{grid-template-columns:1fr}.brand h1{font-size:19px}}
+
+/* Custom Minecraft theme using the supplied font, button and dirt texture */
+@font-face{
+ font-family:'Minecraft';src:url('assets/Minecraft.ttf') format('truetype');
+ font-weight:normal;font-style:normal;font-display:swap;
+}
+:root{
+ --bg:#24180f;--panel:#34271d;--panel2:#493626;--line:#17110c;
+ --text:#f3eadb;--muted:#c5b49d;--accent:#a6d66b;--green:#a6d66b;--danger:#ffaaa0;
+}
+*{box-sizing:border-box}
+body{
+ min-height:100vh;color:var(--text);
+ font-family:'Minecraft',monospace;font-size:12px;line-height:1.65;
+ background:#21170f url('assets/dirt-background.webp') center center / cover fixed no-repeat;
+ image-rendering:pixelated;
+}
+header{
+ background:rgba(28,20,14,.94);border-bottom:4px solid #17100b;
+ padding:22px clamp(16px,4vw,48px);box-shadow:0 5px 0 #0008;
+}
+.brand{gap:15px}.logo{
+ width:48px;height:48px;border-radius:0;background:#527d35;
+ border:3px solid #1b2815;box-shadow:inset -5px -5px 0 #0004,4px 4px 0 #0008;
+ display:grid;place-items:center;font-size:23px
+}
+.brand h1,.intro h2,.panelhead h3,.modal h3{
+ font-family:'Minecraft',monospace;text-transform:none;letter-spacing:0;
+ text-shadow:2px 2px 0 #17100b;
+}
+.brand h1{font-size:16px;line-height:1.7}.brand p{font-size:10px;color:#d5c6ae}
+.wrap{max-width:1250px}
+.intro h2{font-size:16px;line-height:1.8}.intro p{font-size:11px;color:#e0d2bc}
+.version{
+ font-family:'Minecraft',monospace;font-size:9px;color:#e8f4d5;
+ background:#405c2e;border:3px solid #1c2a16;border-radius:0;padding:7px 9px;
+ box-shadow:3px 3px 0 #0008
+}
+.panel,.modal{
+ background:rgba(49,37,27,.96);border:3px solid #17110c;border-radius:0;
+ box-shadow:5px 5px 0 #0009,inset 0 0 0 2px #6b5138;
+}
+.panelhead{background:#493624;border-bottom:3px solid #1b130d;padding:14px 17px}
+.panelhead h3{font-size:12px;line-height:1.8}
+.panelbody{padding:17px}
+button{
+ font-family:'Minecraft',monospace;font-size:10px;line-height:1.5;
+ color:#28231c;background: url('assets/minecraft-button.png') center / 100% 100% no-repeat;
+ border:0;border-radius:0;padding:12px 19px;min-height:42px;
+ image-rendering:pixelated;text-shadow:0 1px #fff8;
+ filter:drop-shadow(2px 3px 0 #0008);transition:filter .1s,transform .1s;
+}
+button:hover{filter:brightness(1.15) drop-shadow(2px 3px 0 #0009);transform:translateY(-1px)}
+button:active{transform:translate(1px,2px);filter:brightness(.9)}
+button.primary{color:#203017;filter:hue-rotate(55deg) saturate(1.2) drop-shadow(2px 3px 0 #0008)}
+button.primary:hover{filter:hue-rotate(55deg) saturate(1.3) brightness(1.15) drop-shadow(2px 3px 0 #0009)}
+button.danger{filter:hue-rotate(315deg) saturate(1.5) drop-shadow(2px 3px 0 #0008)}
+button:disabled{opacity:.5;filter:grayscale(1)}
+.iconbtn{padding:8px 12px;min-width:34px;min-height:36px}
+.layer{background:#51402e;border:2px solid #21170f;border-radius:0;box-shadow:2px 2px 0 #0007}
+.layer input,.layer select,.field input,.field select,.field textarea{
+ background:#21180f;border:2px solid #120d08;border-radius:0;color:#f3eadb;
+ font-family:'Minecraft',monospace;font-size:10px;padding:9px;
+ box-shadow:inset 2px 2px 0 #0008;
+}
+.layer input:focus,.layer select:focus,.field input:focus,.field select:focus{outline:2px solid #a6d66b;outline-offset:1px}
+.layer .blockname strong{font-size:11px}.layer .blockname span{font-size:9px}
+.swatch{border:2px solid #21170f;border-radius:0;box-shadow:inset -3px -3px 0 #0004,inset 2px 2px 0 #fff3}
+.field label,.section h4{font-family:'Minecraft',monospace;font-size:10px;line-height:1.8;color:#e7d7bd}
+.previewbox{background:#241a12;border:3px solid #17100b;border-radius:0;box-shadow:inset 3px 3px 0 #0008}
+.previewmeta,.small,.muted{color:#d1bea4}.previewmeta{font-size:10px}
+.stack{border:3px solid #17100b;border-radius:0;background:#302318;box-shadow:inset 0 0 0 2px #ffffff18}
+.stacklayer{border-top:2px solid #0007;font-family:'Minecraft',monospace;font-size:9px}
+.stacklayer span{border-radius:0;background:#f4ead5d9;padding:2px 6px}
+.codebox{background:#17110b;border:3px solid #0e0905;border-radius:0;color:#c9f58c;font:10px/1.7 'Minecraft',monospace;box-shadow:inset 3px 3px 0 #0009}
+.notice{background:#354c29;border:2px solid #1b2b14;border-radius:0;color:#e3f5c8;font-size:10px}
+.presets button{font-size:9px}
+.status{font-size:10px;color:#c4f58c}
+.footer{color:#ead9bb;font-size:9px;text-shadow:1px 2px #21170f}
+.modalback{background:#100a06dd}
+.modal{background:rgba(49,37,27,.98);border-color:#17110c}
+.modal h3{font-size:12px;line-height:1.8}
+.modal textarea{background:#17110b;color:#e7f4d2;border:2px solid #120d08;border-radius:0;font:10px/1.7 'Minecraft',monospace}
+@media(max-width:480px){
+ .brand h1{font-size:12px}.intro h2{font-size:12px}.panelhead h3{font-size:10px}
+ button{font-size:9px;padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">▦</div><div><h1>Superflat Studio</h1><p>Build custom Minecraft Java superflat presets</p></div></div>
+ <div class="version">JAVA EDITION · PRESET BUILDER</div>
+</header>
+<main class="wrap">
+ <div class="intro"><div><h2>Build your world, layer by layer.</h2><p>Arrange blocks from the bottom of the world upward, then copy your preset code.</p></div></div>
+ <div class="grid">
+  <section class="panel">
+   <div class="panelhead"><h3>🧱 World layers</h3><span class="small muted" id="layerCount">4 layers</span></div>
+   <div class="panelbody">
+    <div class="layers" id="layers"></div>
+    <div class="toolbar">
+     <button class="primary" id="addLayer">＋ Add layer</button>
+     <button id="reverseLayers" title="Reverse layer order">↕ Reverse order</button>
+     <button id="clearLayers" class="danger">Clear all</button>
+    </div>
+    <div class="notice">Layer order is <b>bottom → top</b>. The first row becomes the lowest layer in Minecraft.</div>
+    <div class="section">
+     <h4>Quick-start presets</h4>
+     <div class="presets" id="presets">
+      <button data-preset="classic">Classic Flat</button><button data-preset="deep">Deep Stone</button><button data-preset="diamond">Diamond Floor</button><button data-preset="glass">Glass World</button><button data-preset="void">Void Platform</button><button data-preset="water">Water World</button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <aside>
+   <section class="panel">
+    <div class="panelhead"><h3>🌍 World settings</h3></div>
+    <div class="panelbody">
+     <div class="field"><label for="biome">Biome</label><select id="biome">
+      <option value="minecraft:plains">Plains</option><option value="minecraft:forest">Forest</option><option value="minecraft:desert">Desert</option><option value="minecraft:snowy_plains">Snowy Plains</option><option value="minecraft:badlands">Badlands</option><option value="minecraft:ocean">Ocean</option><option value="minecraft:deep_ocean">Deep Ocean</option><option value="minecraft:swamp">Swamp</option><option value="minecraft:jungle">Jungle</option><option value="minecraft:savanna">Savanna</option><option value="minecraft:taiga">Taiga</option><option value="minecraft:cherry_grove">Cherry Grove</option><option value="minecraft:mushroom_fields">Mushroom Fields</option><option value="minecraft:the_void">The Void</option><option value="minecraft:nether_wastes">Nether Wastes</option><option value="minecraft:the_end">The End</option>
+     </select></div>
+     <div class="previewbox">
+      <div class="previewmeta"><span>Layer preview · bottom to top</span><b id="totalHeight">37 blocks</b></div>
+      <div class="stack" id="stack"></div>
+      <div class="small muted" style="margin-top:9px">Illustrative cross-section. Layer heights are scaled to fit.</div>
+     </div>
+    </div>
+   </section>
+   <section class="panel section">
+    <div class="panelhead"><h3>📋 Generated preset code</h3><span class="small muted">Java</span></div>
+    <div class="panelbody">
+     <div class="codebox" id="presetCode" aria-live="polite"></div>
+     <div class="code-actions"><button class="primary" id="copyCode">Copy preset code</button><button id="importCode">Import code</button></div>
+     <div class="status" id="status"></div>
+     <div class="section">
+      <h4>Other exports</h4>
+      <div class="code-actions"><button id="downloadJson">Download server JSON</button><button id="downloadTxt">Download preset .txt</button></div>
+      <p class="small muted">Server JSON is for <code>generator-settings</code> in Java server configuration; the preset code above is for the in-game Presets screen.</p>
+     </div>
+    </div>
+   </section>
+  </aside>
+ </div>
+ <div class="footer">Superflat Studio · A fan-made Minecraft preset tool. Not affiliated with Mojang or Microsoft.</div>
+</main>
+<div class="modalback" id="modal">
+ <div class="modal"><h3>Import a Java superflat preset</h3><p class="small muted">Paste a preset such as <code>minecraft:bedrock,2*minecraft:dirt,minecraft:grass_block;minecraft:plains</code>.</p><textarea id="importText" placeholder="block layers;biome"></textarea><div class="modalfoot"><button id="cancelImport">Cancel</button><button class="primary" id="confirmImport">Import preset</button></div></div>
+</div>
+<script>
+const BLOCKS=[
+ ["minecraft:bedrock","Bedrock","#55585d"],["minecraft:stone","Stone","#888888"],["minecraft:deepslate","Deepslate","#50545b"],["minecraft:cobbled_deepslate","Cobbled Deepslate","#4b4b50"],["minecraft:dirt","Dirt","#8b603e"],["minecraft:coarse_dirt","Coarse Dirt","#79583d"],["minecraft:rooted_dirt","Rooted Dirt","#916b48"],["minecraft:grass_block","Grass Block","#65a34e"],["minecraft:podzol","Podzol","#76513b"],["minecraft:mycelium","Mycelium","#887080"],["minecraft:sand","Sand","#e4d28b"],["minecraft:red_sand","Red Sand","#c56b35"],["minecraft:gravel","Gravel","#88847c"],["minecraft:clay","Clay","#9aa9b2"],["minecraft:water","Water","#397bc4"],["minecraft:lava","Lava","#ef6b21"],["minecraft:air","Air","#c6e9f4"],["minecraft:glass","Glass","#b5e5e9"],["minecraft:obsidian","Obsidian","#29213f"],["minecraft:crying_obsidian","Crying Obsidian","#57345f"],["minecraft:netherrack","Netherrack","#87423c"],["minecraft:end_stone","End Stone","#d7d69b"],["minecraft:oak_planks","Oak Planks","#b78a50"],["minecraft:oak_log","Oak Log","#785333"],["minecraft:oak_leaves","Oak Leaves","#477c39"],["minecraft:bricks","Bricks","#a85f51"],["minecraft:stone_bricks","Stone Bricks","#777777"],["minecraft:mossy_cobblestone","Mossy Cobblestone","#647d4b"],["minecraft:diamond_block","Diamond Block","#4fc7c0"],["minecraft:emerald_block","Emerald Block","#3fba69"],["minecraft:gold_block","Gold Block","#e9c63d"],["minecraft:iron_block","Iron Block","#c9c9c9"],["minecraft:coal_block","Coal Block","#303238"],["minecraft:redstone_block","Redstone Block","#b83b35"],["minecraft:netherite_block","Netherite Block","#51433f"],["minecraft:snow_block","Snow Block","#e9f3f7"],["minecraft:ice","Ice","#9fd7e8"],["minecraft:packed_ice","Packed Ice","#8dc8e4"],["minecraft:blue_ice","Blue Ice","#5c9ed0"],["minecraft:prismarine","Prismarine","#62a99b"],["minecraft:purpur_block","Purpur Block","#a77bb5"],["minecraft:terracotta","Terracotta","#985d49"],["minecraft:white_concrete","White Concrete","#d8d8d8"],["minecraft:black_concrete","Black Concrete","#17191e"],["minecraft:lime_concrete","Lime Concrete","#5eaa31"],["minecraft:purple_concrete","Purple Concrete","#641e9c"],["minecraft:magma_block","Magma Block","#8d3b21"],["minecraft:soul_sand","Soul Sand","#574237"],["minecraft:soul_soil","Soul Soil","#4e3b32"],["minecraft:bone_block","Bone Block","#ded7b9"]
+];
+const COLORS=Object.fromEntries(BLOCKS.map(x=>[x[0],x[2]]));
+let layers=[
+ {block:"minecraft:bedrock",height:1},{block:"minecraft:stone",height:32},
+ {block:"minecraft:dirt",height:3},{block:"minecraft:grass_block",height:1}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function label(id){return BLOCKS.find(b=>b[0]===id)?.[1]||id.split(":").pop().replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase())}
+function color(id){return COLORS[id]||"#758391"}
+function code(){let parts=layers.map(l=>(l.height>1?l.height+"*":"")+l.block);return parts.join(",")+";"+$("biome").value}
+function render(){
+ const host=$("layers");host.innerHTML="";
+ layers.forEach((l,i)=>{
+  const row=document.createElement("div");row.className="layer";
+  const sw=document.createElement("div");sw.className="swatch";sw.style.background=color(l.block);
+  const name=document.createElement("div");name.className="blockname";name.innerHTML=`<strong>${esc(label(l.block))}</strong><span>${esc(l.block)}</span>`;
+  const h=document.createElement("input");h.type="number";h.min="1";h.max="4064";h.value=l.height;h.title="Layer height";h.setAttribute("aria-label","Height for "+label(l.block));
+  h.addEventListener("change",()=>{l.height=Math.max(1,Math.min(4064,parseInt(h.value)||1));render()});
+  const acts=document.createElement("div");acts.className="layer-actions";
+  const up=document.createElement("button");up.className="iconbtn";up.textContent="↑";up.title="Move up";up.disabled=i===layers.length-1;up.onclick=()=>{[layers[i],layers[i+1]]=[layers[i+1],layers[i]];render()};
+  const down=document.createElement("button");down.className="iconbtn";down.textContent="↓";down.title="Move down";down.disabled=i===0;down.onclick=()=>{[layers[i],layers[i-1]]=[layers[i-1],layers[i]];render()};
+  const del=document.createElement("button");del.className="iconbtn danger";del.textContent="×";del.title="Remove layer";del.onclick=()=>{layers.splice(i,1);render()};
+  acts.append(up,down,del);
+  let datalist=document.getElementById("blockOptions");
+  if(!datalist){datalist=document.createElement("datalist");datalist.id="blockOptions";BLOCKS.forEach(b=>{const o=document.createElement("option");o.value=b[0];o.label=b[1];datalist.append(o)});document.body.append(datalist)}
+  const picker=document.createElement("input");picker.setAttribute("aria-label","Block ID");picker.setAttribute("list","blockOptions");picker.value=l.block;picker.title="Search or type a Minecraft block ID";picker.placeholder="minecraft:stone";
+  picker.addEventListener("change",()=>{let v=picker.value.trim();if(v&&!v.includes(":"))v="minecraft:"+v;if(v){l.block=v;render()}});
+  name.replaceWith(picker);row.append(sw,picker,h,acts);host.append(row);
+ });
+ const total=layers.reduce((s,l)=>s+l.height,0);
+ $("layerCount").textContent=layers.length+" layer"+(layers.length===1?"":"s");
+ $("totalHeight").textContent=total+" blocks";
+ $("presetCode").textContent=code();
+ const stack=$("stack");stack.innerHTML="";
+ const max=Math.max(1,total);
+ layers.forEach(l=>{const d=document.createElement("div");d.className="stacklayer";d.style.height=(l.height/max*100)+"%";d.style.background=color(l.block);if(l.height/max>.09)d.innerHTML=`<span>${esc(label(l.block))} × ${l.height}</span>`;stack.append(d)});
+ try{localStorage.setItem("superflat-studio-v1",JSON.stringify({layers,biome:$("biome").value}))}catch(e){}
+}
+function add(block="minecraft:stone",height=1){layers.push({block,height});render()}
+$("addLayer").onclick=()=>add();
+$("reverseLayers").onclick=()=>{layers.reverse();render()};
+$("clearLayers").onclick=()=>{if(confirm("Remove every layer?")){layers=[];render()}};
+$("biome").addEventListener("change",render);
+const presets={
+ classic:{layers:[["minecraft:bedrock",1],["minecraft:dirt",2],["minecraft:grass_block",1]],biome:"minecraft:plains"},
+ deep:{layers:[["minecraft:bedrock",1],["minecraft:deepslate",40],["minecraft:stone",80],["minecraft:dirt",4],["minecraft:grass_block",1]],biome:"minecraft:plains"},
+ diamond:{layers:[["minecraft:bedrock",1],["minecraft:stone",30],["minecraft:diamond_block",1],["minecraft:grass_block",1]],biome:"minecraft:plains"},
+ glass:{layers:[["minecraft:bedrock",1],["minecraft:glass",20],["minecraft:glass",1]],biome:"minecraft:plains"},
+ void:{layers:[["minecraft:air",1],["minecraft:stone",1],["minecraft:grass_block",1]],biome:"minecraft:the_void"},
+ water:{layers:[["minecraft:bedrock",1],["minecraft:gravel",5],["minecraft:sand",3],["minecraft:water",90]],biome:"minecraft:ocean"}
+};
+$("presets").addEventListener("click",e=>{const key=e.target.dataset.preset;if(!key)return;const p=presets[key];layers=p.layers.map(([block,height])=>({block,height}));$("biome").value=p.biome;render()});
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(code());$("status").textContent="Copied preset code! Paste it into Minecraft's Superflat Presets screen."}catch(e){$("status").textContent="Clipboard access was blocked. Select the code above and copy it manually."}};
+$("importCode").onclick=()=>{$("modal").classList.add("open");$("importText").value=""};
+$("cancelImport").onclick=()=>$("modal").classList.remove("open");
+$("confirmImport").onclick=()=>{
+ const raw=$("importText").value.trim();const parts=raw.split(";");if(parts.length<2){alert("Preset needs a block list and biome separated by a semicolon.");return}
+ try{
+  const parsed=parts[0].split(",").filter(Boolean).map(item=>{const m=item.match(/^(\d+)\*(.+)$/);const height=m?Number(m[1]):1;const block=m?m[2]:item;if(!block.includes(":")||!Number.isInteger(height)||height<1||height>4064)throw Error();return{block,height}});
+  if(!parsed.length)throw Error();layers=parsed;$("biome").value=parts[1].trim().split(/\s+/)[0];if(!$("biome").value.includes(":"))throw Error();$("modal").classList.remove("open");render();$("status").textContent="Preset imported successfully.";
+ }catch(e){alert("That code could not be read. Check the block IDs, layer heights, and biome ID.")}
+};
+function download(name,content,type){const a=document.createElement("a");const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$("downloadTxt").onclick=()=>download("superflat-preset.txt",code(),"text/plain");
+$("downloadJson").onclick=()=>{const data={biome:$("biome").value,layers:layers.map(l=>({block:l.block,height:l.height})),features:false,lakes:false};download("superflat-generator-settings.json",JSON.stringify(data,null,2),"application/json")};
+try{const saved=JSON.parse(localStorage.getItem("superflat-studio-v1"));if(saved?.layers){layers=saved.layers;$("biome").value=saved.biome||"minecraft:plains"}}catch(e){}
+render();
+</script>
+</body>
+</html>
