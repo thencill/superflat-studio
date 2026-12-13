@@ -138,6 +138,24 @@ button{font-size:12px;min-height:46px;padding:13px 20px}
  .version{font-size:12px}
 }
 
+
+/* Final contrast fix: keep every label readable over the pixel textures */
+body :is(h1,h2,h3,h4,p,span,b,strong,label,.version,.muted,.small,.footer,.notice,.previewmeta,.status){
+ color:#fff1d5;
+ -webkit-text-stroke:.45px #090603;
+ paint-order:stroke fill;
+ text-shadow:1px 1px 0 #090603,-1px -1px 0 #090603,1px -1px 0 #090603,-1px 1px 0 #090603;
+}
+button,button.primary,button.danger,.presets button,.toolbar button{
+ color:#fff3dc;
+ -webkit-text-stroke:.55px #080604;
+ paint-order:stroke fill;
+ text-shadow:1px 1px 0 #080604,-1px -1px 0 #080604,1px -1px 0 #080604,-1px 1px 0 #080604;
+}
+.layer .blockname strong,.layer .blockname span{color:#fff1d5}
+.stacklayer{color:#fff!important;-webkit-text-stroke:.35px #080604;text-shadow:1px 1px #080604,-1px -1px #080604}
+.stacklayer span{color:#fff1d5;background:#302417e8}
+
 </style>
 </head>
 <body>
@@ -145,7 +163,7 @@ button{font-size:12px;min-height:46px;padding:13px 20px}
  <div class="brand"><div class="logo">▦</div><div><h1>Superflat Studio</h1><p>Build custom Minecraft Java superflat presets</p></div></div>
  <div class="version">JAVA EDITION · PRESET BUILDER</div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
  <div class="intro"><div><h2>Build your world, layer by layer.</h2><p>Arrange blocks from the bottom of the world upward, then copy your preset code.</p></div></div>
  <div class="grid">
   <section class="panel">
