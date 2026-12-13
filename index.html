@@ -106,6 +106,38 @@ button:disabled{opacity:.5;filter:grayscale(1)}
  .brand h1{font-size:12px}.intro h2{font-size:12px}.panelhead h3{font-size:10px}
  button{font-size:9px;padding:10px 14px}
 }
+
+/* Readability pass: larger Minecraft text with a dark outline */
+body{font-size:14px;line-height:1.8}
+body :is(h1,h2,h3,h4,p,span,b,strong,label,button,.version,.muted,.small,.footer,.notice,.previewmeta,.status){
+ -webkit-text-stroke:.55px #080604;
+ paint-order:stroke fill;
+ text-shadow:1px 1px 0 #080604,-1px -1px 0 #080604,1px -1px 0 #080604,-1px 1px 0 #080604;
+}
+.brand h1{font-size:19px}
+.brand p{font-size:13px}
+.intro h2{font-size:19px}
+.intro p{font-size:14px}
+.panelhead h3{font-size:15px}
+.layer .blockname strong{font-size:13px}
+.layer .blockname span{font-size:11px}
+.layer input,.layer select,.field input,.field select,.field textarea{font-size:13px}
+.field label,.section h4{font-size:13px}
+.previewmeta,.small,.muted,.notice,.footer,.status{font-size:12px}
+button{font-size:12px;min-height:46px;padding:13px 20px}
+.presets button{font-size:12px;padding:11px 14px}
+.iconbtn{font-size:14px;padding:8px 12px;min-height:38px}
+.version{font-size:15px;padding:10px 14px}
+.modal h3{font-size:15px}
+.modal textarea{font-size:13px}
+@media(max-width:480px){
+ body{font-size:13px}
+ .brand h1{font-size:15px}.brand p{font-size:11px}
+ .intro h2{font-size:16px}.panelhead h3{font-size:13px}
+ button{font-size:11px;padding:11px 14px}
+ .version{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -233,9 +265,9 @@ function render(){
  try{localStorage.setItem("superflat-studio-v1",JSON.stringify({layers}))}catch(e){}
 }
 function add(block="minecraft:stone",height=1){layers.push({block,height});render()}
-$("addLayer").onclick=()=>add();
-$("reverseLayers").onclick=()=>{layers.reverse();render()};
-$("clearLayers").onclick=()=>{if(confirm("Remove every layer?")){layers=[];render()}};
+$("addLayer").type="button";$("addLayer").onclick=()=>add();
+$("reverseLayers").type="button";$("reverseLayers").onclick=()=>{layers.reverse();render()};
+$("clearLayers").type="button";$("clearLayers").onclick=()=>{if(confirm("Remove every layer?")){layers=[];render()}};
  
 const presets={
  classic:{layers:[["minecraft:bedrock",1],["minecraft:dirt",2],["minecraft:grass_block",1]]},
@@ -245,7 +277,17 @@ const presets={
  void:{layers:[["minecraft:air",1],["minecraft:stone",1],["minecraft:grass_block",1]]},
  water:{layers:[["minecraft:bedrock",1],["minecraft:gravel",5],["minecraft:sand",3],["minecraft:water",90]]}
 };
-$("presets").addEventListener("click",e=>{const key=e.target.dataset.preset;if(!key)return;layers=presets[key].layers.map(([block,height])=>({block,height}));render()});
+// Attach directly to each preset button so clicks always load the selected layout.
+document.querySelectorAll("#presets button[data-preset]").forEach(button=>{
+ button.type="button";
+ button.addEventListener("click",()=>{
+  const preset=presets[button.dataset.preset];
+  if(!preset)return;
+  layers=preset.layers.map(([block,height])=>({block,height}));
+  render();
+  button.blur();
+ });
+});
 async function copyPreset(target){
  const textToCopy=code();
  try{
