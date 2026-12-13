@@ -243,19 +243,14 @@ const presets={
  water:{layers:[["minecraft:bedrock",1],["minecraft:gravel",5],["minecraft:sand",3],["minecraft:water",90]]}
 };
 $("presets").addEventListener("click",e=>{const key=e.target.dataset.preset;if(!key)return;layers=presets[key].layers.map(([block,height])=>({block,height}));render()});
-$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(code());$("status").textContent="Copied preset code! Paste it into Minecraft's Superflat Presets screen."}catch(e){$("status").textContent="Clipboard access was blocked. Select the code above and copy it manually."}};
-$("importCode").onclick=()=>{$("modal").classList.add("open");$("importText").value=""};
-$("cancelImport").onclick=()=>$("modal").classList.remove("open");
-$("confirmImport").onclick=()=>{
- const raw=$("importText").value.trim();const parts=raw.split(";");if(parts.length<2){alert("Preset needs a block list and biome separated by a semicolon.");return}
- try{
-  const parsed=parts[0].split(",").filter(Boolean).map(item=>{const m=item.match(/^(\d+)\*(.+)$/);const height=m?Number(m[1]):1;const block=m?m[2]:item;if(!block.includes(":")||!Number.isInteger(height)||height<1||height>4064)throw Error();return{block,height}});
-  if(!parsed.length)throw Error();layers=parsed;$("biome").value=parts[1].trim().split(/\s+/)[0];if(!$("biome").value.includes(":"))throw Error();$("modal").classList.remove("open");render();$("status").textContent="Preset imported successfully.";
- }catch(e){alert("That code could not be read. Check the block IDs, layer heights, and biome ID.")}
-};
+function copyPreset(target){
+ navigator.clipboard.writeText(code()).then(()=>target.textContent="Copied! Paste it into Minecraft.").catch(()=>target.textContent="Clipboard access was blocked. Please try again.");
+}
+$("showInstructions").onclick=()=>{$("main").hidden=true;$("instructionsScreen").hidden=false;window.scrollTo(0,0)};
+$("backToBuilder").onclick=$("backToBuilderBottom").onclick=()=>{$("instructionsScreen").hidden=true;$("main").hidden=false;window.scrollTo(0,0)};
+$("copyInstructionsCode").onclick=()=>copyPreset($("instructionsStatus"));
 function download(name,content,type){const a=document.createElement("a");const url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 $("downloadTxt").onclick=()=>download("superflat-preset.txt",code(),"text/plain");
-$("downloadJson").onclick=()=>{const data={biome:$("biome").value,layers:layers.map(l=>({block:l.block,height:l.height})),features:false,lakes:false};download("superflat-generator-settings.json",JSON.stringify(data,null,2),"application/json")};
 try{const saved=JSON.parse(localStorage.getItem("superflat-studio-v1"));if(saved?.layers){layers=saved.layers}}catch(e){}
 render();
 loadBlockRegistry();
